@@ -170,11 +170,21 @@ pub fn process_cpu_time() -> io::Result<Duration> {
 }
 
 /// One-minute load average.
+///
+/// Android's bionic libc does not expose `getloadavg`, so report `None` there.
+/// Callers already treat an unavailable load average as an optional metric.
+#[cfg(not(target_os = "android"))]
 pub fn loadavg_1m() -> Option<f64> {
     let mut load = [0.0 as libc::c_double; 1];
     // SAFETY: `load` has room for the one sample requested.
     let n = unsafe { libc::getloadavg(load.as_mut_ptr(), 1) };
     (n >= 1).then_some(load[0])
+}
+
+/// Android bionic has no `getloadavg`; keep the metric explicitly unavailable.
+#[cfg(target_os = "android")]
+pub fn loadavg_1m() -> Option<f64> {
+    None
 }
 
 /// `(soft, hard)` limit on open files.
@@ -250,7 +260,10 @@ mod tests {
         assert!(boottime_clock().unwrap() >= a);
         let _ = thread_cpu_time().unwrap();
         let _ = process_cpu_time().unwrap();
+        #[cfg(not(target_os = "android"))]
         assert!(loadavg_1m().is_some());
+        #[cfg(target_os = "android")]
+        assert!(loadavg_1m().is_none());
         let (soft, hard) = nofile_limit().unwrap();
         set_nofile_limit(soft, hard).unwrap();
         let (r, w) = pipe().unwrap();
