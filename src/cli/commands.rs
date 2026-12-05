@@ -15,6 +15,7 @@ mod menubar;
 mod provider_setup;
 mod report_info;
 mod restart;
+mod system;
 
 pub(crate) use super::auth_test::run_post_login_validation;
 #[cfg(test)]
@@ -27,6 +28,8 @@ pub use super::auth_test::{
 };
 pub use menubar::{ensure_menubar_helper_running, run_menubar_command};
 pub(crate) use provider_setup::{ProviderAddOptions, run_provider_add_command};
+pub(crate) use system::run_system_command;
+
 pub use restart::{
     maybe_run_pending_restart_restore_on_startup, run_restart_clear_command,
     run_restart_restore_command, run_restart_save_command, run_restart_status_command,
