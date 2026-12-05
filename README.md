@@ -17,6 +17,7 @@
 
 <p>
   <strong>Terminal-first coding agent for Kynex (`kcode`).</strong><br>
+  <a href="KYNEX_COMMANDS.md">CLI guide: providers, models, API and system prompts</a><br>
   Run dozens of agents in parallel without melting your machine. More agents, less RAM, no lag.
 </p>
 
