@@ -1,4 +1,4 @@
-name: Termux ARM32 build
+name: Kynex Termux ARM32 build
 
 on:
   workflow_dispatch:
@@ -9,6 +9,9 @@ on:
       - "Cargo.lock"
       - "crates/**"
       - "src/**"
+      - "README.md"
+      - "KYNEX_TERMUX.md"
+      - "KYNEX_COMMANDS.md"
       - ".github/workflows/termux-arm32.yml"
 
 permissions:
