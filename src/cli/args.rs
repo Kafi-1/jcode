@@ -573,6 +573,10 @@ pub(crate) enum Command {
         no_centered: bool,
     },
 
+    /// Manage the active system prompt used to guide the coding agent
+    #[command(subcommand)]
+    System(SystemCommand),
+
     /// Model management commands
     #[command(subcommand)]
     Model(ModelCommand),
