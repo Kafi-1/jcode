@@ -1164,5 +1164,6 @@ pub(crate) use management::MemoryCommand;
 pub(crate) use management::ModelCommand;
 pub(crate) use management::ProviderCommand;
 pub(crate) use management::SessionCommand;
+pub(crate) use management::SystemCommand;
 #[cfg(test)]
 mod tests;
