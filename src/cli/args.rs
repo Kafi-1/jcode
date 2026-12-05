@@ -20,9 +20,9 @@ mod value_enums;
 pub(crate) use value_enums::{ProviderAuthArg, TranscriptModeArg};
 
 #[derive(Parser, Debug)]
-#[command(name = "jcode")]
+#[command(name = "kcode")]
 #[command(version = jcode_build_meta::version())]
-#[command(about = "J-Code: A coding agent using Claude Max or ChatGPT Pro subscriptions")]
+#[command(about = "Kynex — lightweight terminal coding agent")]
 pub(crate) struct Args {
     /// Experimental voice conversation mode with local spoken replies
     #[arg(long, global = true)]
