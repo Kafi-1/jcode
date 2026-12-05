@@ -114,6 +114,11 @@ path = "src/lib.rs"
 name = "jcode"
 path = "src/main.rs"
 
+# Kynex user-facing CLI name; keep jcode for upstream-compatible scripts.
+[[bin]]
+name = "kcode"
+path = "src/main.rs"
+
 [[bin]]
 name = "test_api"
 path = "src/bin/test_api.rs"
