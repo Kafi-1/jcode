@@ -67,13 +67,13 @@ jobs:
           echo "PATH=$NDK_BIN:$PATH" >> "$GITHUB_PATH"
 
       - name: Build minimal-feature CLI
-        run: cargo build --locked --release --no-default-features --bin jcode --target armv7-linux-androideabi
+        run: cargo build --locked --release --no-default-features --bin kcode --target armv7-linux-androideabi
 
       - name: Verify ARM32 ELF and prepare kcode
         shell: bash
         run: |
           set -euo pipefail
-          BIN="target/armv7-linux-androideabi/release/jcode"
+          BIN="target/armv7-linux-androideabi/release/kcode"
           test -s "$BIN"
           readelf -h "$BIN" | grep -E 'Class:.*ELF32'
           readelf -h "$BIN" | grep -E 'Machine:.*ARM'
