@@ -36,7 +36,7 @@ kcode login openai-api
 Add an OpenAI-compatible endpoint. Prefer stdin for API keys so the secret is not stored in shell history:
 
 ```sh
-read -rsp "API key: " API_KEY; printf '\\n'
+read -rsp "API key: " API_KEY; printf '\n'
 printf '%s' "$API_KEY" | kcode provider add my-api \\
   --base-url https://api.example.com/v1 \\
   --model your-model-id \\
