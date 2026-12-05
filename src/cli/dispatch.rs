@@ -56,6 +56,15 @@ pub(crate) async fn run_main(mut args: Args) -> Result<()> {
         };
         return super::mcp::run(action).await;
     }
+
+    // System prompt inspection and initialization are local file operations.
+    // Keep them offline: do not run provider discovery, daemon bootstrap or
+    // config migrations just to inspect/edit prompt instructions.
+    if matches!(args.command, Some(Command::System(_))) {
+        if let Some(Command::System(action)) = args.command.take() {
+            return commands::run_system_command(action);
+        }
+    }
     // The standalone picker is the entire command, not a resume ID lookup.
     // In particular, cancelling it must not continue into provider/agent startup
     // with an empty session ID.
