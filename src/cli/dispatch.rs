@@ -7,7 +7,7 @@ use std::time::Instant;
 
 use super::args::{
     AmbientCommand, Args, AuthCommand, CloudCommand, CloudSessionsCommand, Command, MemoryCommand,
-    ModelCommand, ProviderCommand, RestartCommand, ServerCommand, SessionCommand,
+    ModelCommand, ProviderCommand, RestartCommand, ServerCommand, SessionCommand, SystemCommand,
     TranscriptModeArg,
 };
 use crate::{
@@ -745,6 +745,9 @@ pub(crate) async fn run_main(mut args: Args) -> Result<()> {
                 centered_override,
             )
             .await?;
+        }
+        Some(Command::System(action)) => {
+            commands::run_system_command(action)?;
         }
         Some(Command::Model(subcmd)) => match subcmd {
             ModelCommand::List { json, verbose } => {
