@@ -220,3 +220,25 @@ pub(crate) enum MemoryCommand {
     /// Clear test memory storage (used by debug sessions)
     ClearTest,
 }
+
+
+#[derive(Subcommand, Debug)]
+pub(crate) enum SystemCommand {
+    /// Print the effective base system prompt
+    Show,
+    /// Print the global or project system prompt file path
+    Path {
+        /// Use ./.jcode/system-prompt.md instead of the global prompt
+        #[arg(long)]
+        project: bool,
+    },
+    /// Create a system prompt file from Kynex's built-in default
+    Init {
+        /// Create ./.jcode/system-prompt.md instead of the global prompt
+        #[arg(long)]
+        project: bool,
+        /// Replace an existing system prompt file
+        #[arg(long)]
+        force: bool,
+    },
+}
