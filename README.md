@@ -1,3 +1,7 @@
+> **Kynex / kcode (Termux ARM32 work in progress)**  
+> This is Kafi's fork of jcode. The user-facing executable is `kcode`; the upstream-compatible `jcode` target is retained.  
+> An initial Android ARMv7 cross-build workflow is available at [Termux ARM32 build](.github/workflows/termux-arm32.yml). A successful workflow build and real-device Termux runtime test are required before calling this target stable. See [KYNEX_TERMUX.md](KYNEX_TERMUX.md) for the current build status and test instructions.
+>
 <div align="center">
 
 <p>
