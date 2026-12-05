@@ -72,7 +72,16 @@ The bridge is a local Unix-socket interface, not a public hosted API. Do not exp
 
 ## System instructions
 
-System instructions are already supported; a separate system-prompt command is not required:
+Manage the effective base system prompt from the terminal:
+
+```sh
+kcode system show
+kcode system path
+kcode system init
+kcode system init --project
+```
+
+`init` refuses to overwrite an existing prompt unless you pass `--force`. System prompt files are already supported:
 
 - Project replacement prompt: `.jcode/system-prompt.md`
 - Global replacement prompt: `~/.jcode/system-prompt.md`
